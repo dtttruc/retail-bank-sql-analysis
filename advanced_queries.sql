@@ -38,3 +38,33 @@ SELECT
 FROM ranked_categories
 WHERE rank_in_channel <= 3
 ORDER BY channel, rank_in_channel;
+-- A2. How do deposits change from one month to the next?
+-- Answer: Across 2023–2024, monthly deposit volume swung sharply from a +32.90% surge in April 2023 ($373,724.75 vs. $281,217.06) 
+--to a -35.43% drop in June 2023 ($243,010.15 vs. $376,377.60), peaking overall in May 2023 at $376,377.60 
+--and dipping lowest in February 2023 at $221,349.95.
+WITH clean_transactions AS (
+    SELECT DISTINCT *
+    FROM transactions
+),
+monthly_deposits AS (
+    SELECT
+        strftime('%Y-%m', txn_date) AS month,
+        SUM(amount) AS raw_deposits
+    FROM clean_transactions
+    WHERE LOWER(TRIM(type)) = 'deposit'
+    GROUP BY strftime('%Y-%m', txn_date)
+),
+lagged_deposits AS (
+    SELECT
+        month,
+        raw_deposits,
+        LAG(raw_deposits, 1) OVER (ORDER BY month) AS prev_raw_deposits
+    FROM monthly_deposits
+)
+SELECT
+    month,
+    ROUND(raw_deposits, 2) AS total_deposits,
+    ROUND(prev_raw_deposits, 2) AS prev_month_deposits,
+    ROUND(100.0 * (raw_deposits - prev_raw_deposits) / prev_raw_deposits, 2) AS mom_growth_pct
+FROM lagged_deposits
+ORDER BY month;
