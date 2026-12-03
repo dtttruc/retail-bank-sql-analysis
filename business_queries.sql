@@ -1,5 +1,6 @@
 --Q1. Who are our 5 best depositors?
---Answer: John Petit (#1007) leads all depositors with $99,810.63 across 7 deposits, followed by Nora Martin ($66,214.26), Sophie Brown ($36,586.50), Sophie Martin ($27,128.48), and David Johnson ($25,217.50).
+--Answer: John Petit (#1007) leads all depositors with $99,810.63 across 7 deposits, 
+--followed by Nora Martin ($66,214.26), Sophie Brown ($36,586.50), Sophie Martin ($27,128.48), and David Johnson ($25,217.50).
 WITH clean_transactions AS (
     SELECT DISTINCT *
     FROM transactions)
@@ -18,7 +19,8 @@ GROUP BY c.id, c.name
 ORDER BY total_deposits DESC, deposit_count DESC, c.id
 LIMIT 5;
 --Q2. How did deposits move month by month in 2024?
---Answer: Monthly deposits in 2024 peaked in January at $362,279.17 (165 deposits) and September at $341,059.40 (173 deposits), while dipping to a low of $243,168.03 (124 deposits) in October.
+--Answer: Monthly deposits in 2024 peaked in January at $362,279.17 (165 deposits) and September at $341,059.40 (173 deposits), 
+--while dipping to a low of $243,168.03 (124 deposits) in October.
 WITH clean_transactions AS (
     SELECT DISTINCT *
     FROM transactions
@@ -42,7 +44,8 @@ SELECT
 FROM monthly_deposits
 ORDER BY month;
 --Q3. Which cities bring the deposits?
---ANSWER: Lyon and Paris generate the largest shares of deposit volume at $1,144,183.98 (16.12%) and $1,050,438.46 (14.80%), respectively, while customers with an Unknown city account for $251,597.66 (3.54%).
+--ANSWER: Lyon and Paris generate the largest shares of deposit volume at $1,144,183.98 (16.12%) and $1,050,438.46 (14.80%), respectively, 
+--while customers with an Unknown city account for $251,597.66 (3.54%).
 WITH clean_transactions AS (
     SELECT DISTINCT *
     FROM transactions
@@ -87,7 +90,8 @@ WHERE month IS NOT NULL
 GROUP BY month
 ORDER BY month;
 --Q5. Do premium customers deposit differently?
---ANSWER: Premium customers (196 depositors, 696 deposits) averaged $2,083.30 per deposit totaling $1,399,978.25, only slightly higher (~3.5%) than the $2,013.40 average across the 890 depositors in other segments ($5,699,947.32 total).
+--ANSWER: Premium customers (196 depositors, 696 deposits) averaged $2,083.30 per deposit totaling $1,399,978.25, 
+--only slightly higher (~3.5%) than the $2,013.40 average across the 890 depositors in other segments ($5,699,947.32 total).
 WITH clean_transactions AS (
     SELECT DISTINCT *
     FROM transactions
@@ -118,7 +122,8 @@ FROM customer_deposits
 GROUP BY customer_group
 ORDER BY total_deposits DESC;
 --Q6. Which customers have gone quiet?
---ANSWER: 173 previously active customers have recorded no deposits, withdrawals, or transfers since 1 July 2024, led by Emma Johnson (#443) who has been inactive for 712 days (since 19 January 2023) as of 31 December 2024.
+--ANSWER: 173 previously active customers have recorded no deposits, withdrawals, or transfers since 1 July 2024, 
+--led by Emma Johnson (#443) who has been inactive for 712 days (since 19 January 2023) as of 31 December 2024.
 WITH clean_transactions AS (
     SELECT DISTINCT *
     FROM transactions
